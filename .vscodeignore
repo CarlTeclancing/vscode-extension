@@ -1,0 +1,15 @@
+.git
+.gitignore
+.vscode
+.vscode-test
+.yarnrc
+*.map
+*.ts
+!dist/**/*.d.ts
+src
+test
+.github
+DEVELOPMENT.md
+CONFIGURATION_EXAMPLES.md
+*.vsix
+node_modules

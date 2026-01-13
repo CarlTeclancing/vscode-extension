@@ -1,0 +1,174 @@
+{
+  "name": "auto-git-workflow",
+  "displayName": "Auto Git Workflow",
+  "description": "Automatically detect code changes, stage files, generate smart commit messages, and push to GitHub",
+  "version": "1.0.0",
+  "publisher": "your-publisher",
+  "engines": {
+    "vscode": "^1.84.0"
+  },
+  "categories": [
+    "SCM Providers",
+    "Other"
+  ],
+  "keywords": [
+    "git",
+    "automation",
+    "commit",
+    "github",
+    "workflow"
+  ],
+  "activationEvents": [
+    "workspaceContains:.git"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "auto-git-workflow.enable",
+        "title": "Enable Auto Git Workflow"
+      },
+      {
+        "command": "auto-git-workflow.disable",
+        "title": "Disable Auto Git Workflow"
+      },
+      {
+        "command": "auto-git-workflow.toggleAutoCommit",
+        "title": "Toggle Auto Commit"
+      },
+      {
+        "command": "auto-git-workflow.showStatus",
+        "title": "Show Auto Git Workflow Status"
+      },
+      {
+        "command": "auto-git-workflow.viewSettings",
+        "title": "View Auto Git Workflow Settings"
+      }
+    ],
+    "configuration": [
+      {
+        "title": "Auto Git Workflow",
+        "properties": {
+          "autoGitWorkflow.enabled": {
+            "type": "boolean",
+            "default": false,
+            "markdownDescription": "Enable or disable automatic Git workflow"
+          },
+          "autoGitWorkflow.autoCommit": {
+            "type": "boolean",
+            "default": false,
+            "markdownDescription": "Automatically commit changes when they're detected"
+          },
+          "autoGitWorkflow.autoPush": {
+            "type": "boolean",
+            "default": false,
+            "markdownDescription": "Automatically push commits to remote after committing"
+          },
+          "autoGitWorkflow.debounceDelay": {
+            "type": "number",
+            "default": 5000,
+            "markdownDescription": "Delay in milliseconds to wait after file changes before processing (prevents too frequent checks)"
+          },
+          "autoGitWorkflow.excludePatterns": {
+            "type": "array",
+            "default": [
+              "node_modules/**",
+              ".git/**",
+              "dist/**",
+              "build/**",
+              ".DS_Store"
+            ],
+            "markdownDescription": "Glob patterns for files to exclude from monitoring"
+          },
+          "autoGitWorkflow.includePatterns": {
+            "type": "array",
+            "default": [
+              "src/**",
+              "lib/**",
+              "*.js",
+              "*.ts",
+              "*.json",
+              "*.md"
+            ],
+            "markdownDescription": "Glob patterns for files to include for monitoring"
+          },
+          "autoGitWorkflow.minChangeThreshold": {
+            "type": "number",
+            "default": 1,
+            "markdownDescription": "Minimum number of files changed to trigger automatic processing"
+          },
+          "autoGitWorkflow.useAI": {
+            "type": "boolean",
+            "default": false,
+            "markdownDescription": "Use AI-powered commit message generation (requires OpenAI API key)"
+          },
+          "autoGitWorkflow.openaiApiKey": {
+            "type": "string",
+            "markdownDescription": "OpenAI API key for intelligent commit message generation (leave empty to use local analysis)",
+            "markdownDeprecationMessage": "Store API keys securely in VS Code secret storage or environment variables"
+          },
+          "autoGitWorkflow.commitMessageTemplate": {
+            "type": "string",
+            "default": "{type}: {description}",
+            "markdownDescription": "Template for commit messages. Use {type}, {description}, {files}, {timestamp}"
+          },
+          "autoGitWorkflow.requireApproval": {
+            "type": "boolean",
+            "default": true,
+            "markdownDescription": "Require user approval before committing and pushing"
+          },
+          "autoGitWorkflow.maxCommitsPerHour": {
+            "type": "number",
+            "default": 20,
+            "markdownDescription": "Maximum automatic commits allowed per hour (rate limiting)"
+          },
+          "autoGitWorkflow.logLevel": {
+            "type": "string",
+            "enum": [
+              "debug",
+              "info",
+              "warn",
+              "error"
+            ],
+            "default": "info",
+            "markdownDescription": "Set logging verbosity level"
+          },
+          "autoGitWorkflow.dryRun": {
+            "type": "boolean",
+            "default": false,
+            "markdownDescription": "Preview actions without executing them (useful for testing configuration)"
+          }
+        }
+      }
+    ],
+    "statusBar": [
+      {
+        "id": "auto-git-workflow.status",
+        "alignment": "left",
+        "priority": 100
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile",
+    "test": "node ./out/test/runTest.js",
+    "lint": "eslint src --ext ts",
+    "build": "tsc -p ./",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/vscode": "^1.84.0",
+    "@typescript-eslint/eslint-plugin": "^6.13.0",
+    "@typescript-eslint/parser": "^6.13.0",
+    "eslint": "^8.54.0",
+    "typescript": "^5.3.2",
+    "vscode-test": "^1.6.1"
+  },
+  "dependencies": {
+    "simple-git": "^3.20.0"
+  }
+}
